@@ -84,19 +84,31 @@ Leave `endpoint` empty and the submit button sends the RSVP over WhatsApp
 
 ## Deploy
 
-Static site — deploy `dist/` anywhere:
+**Live: https://trishaadio.github.io/KimiWedding/**
 
-- **Netlify / Vercel / Cloudflare Pages**: build command `npm run build`,
-  output `dist`. `_headers` worth adding:
-  ```
-  /assets/*  Cache-Control: public, max-age=31536000, immutable
-  /fonts/*   Cache-Control: public, max-age=31536000, immutable
-  ```
-- **GitHub Pages**: `npm run build`, publish `dist/` (set `base: '/<repo>/'`
-  in `vite.config.js` if not on a custom domain).
+GitHub Pages serves the built site from the `gh-pages` branch; `main` holds
+the source. The build uses `base: '/KimiWedding/'` (project-Pages subpath) —
+for a custom/root domain, build with `VITE_BASE='/' npm run build`.
 
-A minimal service worker (`public/sw.js`) caches same-origin GETs for
-repeat-visit speed; a `manifest.webmanifest` makes it installable.
+To publish changes:
+
+```bash
+npm run build
+git add -A && git commit -m "..." && git push origin main   # source
+# deploy the fresh build:
+git worktree add .ghp --detach && cd .ghp \
+  && git checkout --orphan ghp-clean && git rm -rf . \
+  && cp -r ../dist/. . && touch .nojekyll && git add -A \
+  && git commit -m "Deploy" && git push -f origin ghp-clean:gh-pages
+cd .. && git worktree remove .ghp --force && git branch -D ghp-clean
+```
+
+Pages rebuilds within ~1 minute. Other static hosts (Netlify / Vercel /
+Cloudflare Pages) work too: build command `npm run build`, output `dist`,
+with `VITE_BASE='/'`.
+
+A minimal service worker (`public/sw.js`, network-first for documents)
+speeds up repeat visits; a `manifest.webmanifest` makes it installable.
 
 ---
 
