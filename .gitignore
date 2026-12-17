@@ -5,3 +5,4 @@ scripts/.fonts-cache/
 *.log
 .DS_Store
 .kiro/
+.ghp/
