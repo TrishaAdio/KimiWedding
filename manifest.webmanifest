@@ -1,0 +1,14 @@
+{
+  "name": "অর্ণব ♥ ঋতুপর্ণা — শুভ বিবাহ",
+  "short_name": "শুভ বিবাহ",
+  "description": "Digital wedding invitation — 7 February 2027, Kolkata",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF8EC",
+  "theme_color": "#5A0F1E",
+  "lang": "bn",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
