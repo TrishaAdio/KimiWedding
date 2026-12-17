@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.pylibs/
+scripts/.fonts-cache/
+*.log
+.DS_Store
+.kiro/

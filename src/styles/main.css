@@ -1,0 +1,3 @@
+/* main.css — deprecated: styles are imported individually in src/js/main.js
+   (each file must pass Vite's transform pipeline on its own so the
+   __BASE__ token in fonts.css gets baked before the CSS URL resolver). */

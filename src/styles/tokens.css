@@ -1,0 +1,103 @@
+/* ═══════════════════════════════════════════════════════════════
+   tokens.css — "Sabeki Daker Saaj" design tokens
+   Ratio: 60% shola/milk · 30% alta+maroon · 10% jori gold.
+   Gold is decorative/large-text only; body text is --ink or
+   --maroon on light surfaces and --shola on dark (≥ 4.5:1).
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── palette (daker saaj: shola-pith, rangta foil, jori work) ── */
+  --shola: #fff8ec;
+  --milk: #fffdf7;
+  --alta: #b3122c;
+  --maroon: #5a0f1e;
+  --night: #2a0a12;
+  --jori: #c9a24b;
+  --rangta: #e8d08a;
+  --old-gold: #8a6a1f;
+  --rupo: #d9d6ce;
+  --genda: #f2b632;
+  --leaf: #2f5d3a;
+  --ink: #1a0f14;
+  --foil: linear-gradient(110deg, #8a6a1f, #e8c766 30%, #fff1b8 50%, #c9a24b 70%, #7a5a14);
+
+  /* ── semantic surfaces ── */
+  --bg: var(--shola);
+  --bg-raised: var(--milk);
+  --bg-night: var(--night);
+  --text: var(--ink);
+  --text-soft: var(--maroon);
+  --text-on-night: var(--shola);
+  --accent: var(--alta);
+  --accent-2: var(--maroon);
+  --gold: var(--jori);
+  --gold-deep: var(--old-gold);
+  --line: color-mix(in srgb, var(--jori) 42%, transparent);
+  --card-shadow: 0 18px 48px -18px rgb(90 15 30 / 0.28);
+  --card-shadow-night: 0 18px 48px -16px rgb(0 0 0 / 0.55);
+
+  /* ── type ── */
+  /* Inter sits at the end of display stacks as glyph fallback (♥ etc.) */
+  --font-bn-display: 'Tiro Bangla', 'Inter', 'Noto Serif Bengali', serif;
+  --font-bn-accent: 'Galada', 'Tiro Bangla', 'Inter', cursive;
+  --font-bn-body: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-lt-display: 'Cormorant Garamond', Georgia, serif;
+  --font-lt-ui: 'Inter', system-ui, sans-serif;
+
+  --fs-display: clamp(3rem, 2.2rem + 6vw, 6.5rem);
+  --fs-h1: clamp(2.1rem, 1.6rem + 3.4vw, 3.5rem);
+  --fs-h2: clamp(1.7rem, 1.4rem + 2.2vw, 2.6rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.8vw, 1.375rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-tiny: 0.8125rem;
+
+  --lh-display: 1.3;
+  --lh-body: 1.6;
+
+  /* ── spacing (8px grid) ── */
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2rem;
+  --sp-6: 3rem;
+  --sp-8: 4rem;
+  --sp-12: 6rem;
+  --section-pad: clamp(4rem, 3rem + 6vw, 7.5rem);
+  --container: 74rem;
+  --container-narrow: 46rem;
+
+  /* ── shape / motion ── */
+  --radius: 1.25rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+  --ease-dhak: cubic-bezier(0.22, 1, 0.36, 1); /* fast attack, soft landing */
+  --dur-reveal: 0.9s;
+
+  /* ── layers ── */
+  --z-gate: 90;
+  --z-topbar: 60;
+  --z-floaters: 70;
+  --z-lightbox: 100;
+}
+
+/* Royal-night variant: full-site dark when chosen or via prefers-color-scheme. */
+html[data-theme='dark'] {
+  --bg: var(--night);
+  --bg-raised: #38111d;
+  --text: var(--shola);
+  --text-soft: var(--rangta);
+  --accent: var(--genda);
+  --accent-2: var(--rangta);
+  --gold-deep: #e8d08a; /* brighter so small gold text stays ≥ 4.5:1 on night */
+  --danger: #ff7a8a;
+  --line: color-mix(in srgb, var(--jori) 34%, transparent);
+  --card-shadow: var(--card-shadow-night);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text: #000;
+    --line: var(--old-gold);
+  }
+}

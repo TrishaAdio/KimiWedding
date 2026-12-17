@@ -1,0 +1,171 @@
+/* ═══════════════════════════════════════════════════════════════
+   ornaments.css — reusable daker-saaj ornament system
+   Chalchitra · mukut arch · shola flowers · rangta/jori fringe ·
+   lal-paar divider · dhunuchi smoke · diya glow.
+   Ambient motion: opacity/transform only; disabled on LOW tier.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* inline heart glyph (Tiro Bangla/Galada lack U+2665, so we use SVG) */
+.inline-heart {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  vertical-align: -0.1em;
+  color: var(--gold);
+}
+
+/* ── tiny kicker ornament: ✦ ❖ ✦ row above section titles ── */
+.orn-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--gold-deep);
+}
+.orn-kicker::before,
+.orn-kicker::after {
+  content: '';
+  width: clamp(2.2rem, 6vw, 4rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.orn-kicker::after { transform: scaleX(-1); }
+.orn-kicker svg { width: 1.35rem; height: 1.35rem; color: var(--gold); }
+
+/* ── rangta / jori fringe strip (section edges) ── */
+.fringe {
+  position: relative;
+  height: 16px;
+  overflow: hidden;
+  background-image:
+    linear-gradient(45deg, var(--gold) 26%, transparent 27%),
+    linear-gradient(-45deg, var(--gold) 26%, transparent 27%);
+  background-size: 18px 18px;
+  background-position: 0 100%;
+  opacity: 0.9;
+}
+/* foil shimmer — transform only */
+.fringe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgb(255 241 184 / 0.75) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: fringe-shimmer 9s linear infinite;
+}
+@keyframes fringe-shimmer {
+  0% { transform: translateX(-100%); }
+  55%, 100% { transform: translateX(100%); }
+}
+html[data-tier='low'] .fringe::after { animation: none; }
+
+/* ── lal-paar divider: white band, red border, gold thread ── */
+.lal-paar {
+  position: relative;
+  height: 22px;
+  background: var(--milk);
+  border-top: 5px solid var(--alta);
+}
+.lal-paar::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 9px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold) 82%, transparent);
+}
+
+/* ── mukut arch frame for photos (crown/scalloped clip) ── */
+.mukut-frame {
+  --_mukut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L0 34 A10 11 0 0 1 20 34 A10 11 0 0 1 40 34 A10 15 0 0 1 60 34 A10 11 0 0 1 80 34 A10 11 0 0 1 100 34 L100 100 Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--_mukut);
+  mask-image: var(--_mukut);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/* gold border wrapper for framed photos */
+.frame-gold {
+  position: relative;
+  padding: 0.55rem;
+  background: var(--milk);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius) var(--radius);
+  box-shadow: var(--card-shadow);
+}
+.frame-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0.28rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ── shola-pith corner flowers (cards) ── */
+.shola-corner { position: absolute; width: 4.4rem; height: 4.4rem; color: var(--gold); opacity: 0.9; pointer-events: none; }
+.shola-corner--tl { top: -0.9rem; left: -0.9rem; }
+.shola-corner--tr { top: -0.9rem; right: -0.9rem; transform: scaleX(-1); }
+.shola-corner--bl { bottom: -0.9rem; left: -0.9rem; transform: scaleY(-1); }
+.shola-corner--br { bottom: -0.9rem; right: -0.9rem; transform: scale(-1); }
+html[data-tier='high'] .shola-corner { animation: shola-float 7s ease-in-out infinite alternate; }
+.shola-corner--tr, .shola-corner--bl { animation-delay: -3.5s; }
+@keyframes shola-float {
+  from { translate: 0 0; rotate: 0deg; }
+  to { translate: 0 -7px; rotate: 4deg; }
+}
+
+/* ── dhunuchi smoke (ambient, night sections) ── */
+.smoke {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.smoke::before,
+.smoke::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  width: 60vmax; height: 60vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(232 208 138 / 0.10) 0%, transparent 62%);
+  transform: translate3d(0, 0, 0) scale(0.85);
+}
+.smoke::before { left: -15%; animation: smoke-drift 16s ease-in-out infinite alternate; }
+.smoke::after { right: -15%; animation: smoke-drift 19s ease-in-out -8s infinite alternate-reverse; }
+@keyframes smoke-drift {
+  from { transform: translate3d(0, 4%, 0) scale(0.85); opacity: 0.6; }
+  to { transform: translate3d(6%, -3%, 0) scale(1.05); opacity: 1; }
+}
+html[data-tier='low'] .smoke, html[data-motion='reduced'] .smoke { display: none; }
+
+/* ── diya glow dots (countdown section) ── */
+.diya-glow {
+  position: absolute;
+  width: 0.55rem; height: 0.55rem;
+  border-radius: 50%;
+  background: var(--genda);
+  box-shadow: 0 0 18px 6px rgb(242 182 50 / 0.55);
+  opacity: 0.85;
+  animation: diya-flicker 2.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes diya-flicker {
+  from { opacity: 0.55; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+html[data-tier='low'] .diya-glow, html[data-motion='reduced'] .diya-glow { animation: none; opacity: 0.7; }
+
+/* ── chalchitra backdrop (hero) ── */
+.chalchitra {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  width: min(150vw, 56rem);
+  color: var(--gold);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.chalchitra path, .chalchitra circle { vector-effect: non-scaling-stroke; }
+html[data-tier='low'] .chalchitra { opacity: 0.32; }

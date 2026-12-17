@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="bn" data-theme="%THEME%">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%META_TITLE%</title>
+    <meta name="description" content="%META_DESC%" />
+    <meta name="robots" content="%ROBOTS%" />
+    <link rel="canonical" href="%OG_URL%" />
+
+    <!-- Social preview (WhatsApp / Facebook / X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%OG_URL%" />
+    <meta property="og:title" content="%META_TITLE%" />
+    <meta property="og:description" content="%META_DESC%" />
+    <meta property="og:image" content="%OG_IMAGE%" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="bn_BD" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%META_TITLE%" />
+    <meta name="twitter:description" content="%OG_DESC_EN%" />
+    <meta name="twitter:image" content="%OG_IMAGE%" />
+
+    <meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2A0A12" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="__BASE__favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="__BASE__manifest.webmanifest" />
+
+    <!-- Only the two critical fonts are preloaded; the rest are fetched on
+         demand thanks to unicode-range subsets (see src/styles/fonts.css). -->
+    <link rel="preload" href="__BASE__fonts/tiro-bangla-bengali-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="__BASE__fonts/hind-siliguri-bengali-400.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json">%JSONLD%</script>
+
+    <!-- Set theme + tier placeholders before first paint to avoid flashes. -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        if (d.dataset.theme === 'auto') {
+          d.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.dataset.motion = 'reduced';
+      })();
+    </script>
+    <style>
+      /* Critical paint: ivory field + faint mandala pulse behind the JS-rendered gate. */
+      html { background: #fff8ec; }
+      body { margin: 0; min-height: 100svh; }
+      [data-theme='dark'] html, html[data-theme='dark'] { background: #2a0a12; }
+      #gate:empty::before {
+        content: ''; position: fixed; inset: 0; display: grid; place-items: center;
+        background: #2a0a12 radial-gradient(circle at 50% 42%, #3d1220 0%, #2a0a12 62%);
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">মূল বিষয়ে যান</a>
+
+    <!-- A · Intro gate (kholo-darwaja). Rendered & wired by js/sections/intro.js -->
+    <div id="gate" role="dialog" aria-modal="true" aria-label="নিমন্ত্রণপত্র খুলুন"></div>
+
+    <!-- Top bar: monogram, nav, language toggle. Rendered by js/sections/footer.js -->
+    <header id="topbar" class="topbar" hidden></header>
+
+    <main id="main">
+      <!-- B · Hero -->
+      <section id="hero" class="section section--hero" aria-label="শুভ বিবাহ"></section>
+      <!-- C · Invitation card (the patri) -->
+      <section id="card" class="section section--night" aria-label="নিমন্ত্রণপত্র"></section>
+      <!-- D · Live countdown -->
+      <section id="countdown" class="section section--night" aria-label="কাউন্টডাউন"></section>
+      <!-- E · The couple + our story -->
+      <section id="couple" class="section" aria-label="পাত্র ও পাত্রী"></section>
+      <!-- F · Event schedule -->
+      <section id="events" class="section" aria-label="অনুষ্ঠানসূচী"></section>
+      <!-- G · Venue + map -->
+      <section id="venue" class="section section--night" aria-label="অনুষ্ঠানস্থল"></section>
+      <!-- H · Gallery -->
+      <section id="gallery" class="section" aria-label="ছবির ঝলক"></section>
+      <!-- I · RSVP -->
+      <section id="rsvp" class="section" aria-label="আশীর্বাদ ও উপস্থিতি"></section>
+    </main>
+
+    <!-- J · Footer. Rendered by js/sections/footer.js -->
+    <footer id="footer" class="footer" aria-label="শেষ কথা"></footer>
+
+    <!-- Floating UI: music toggle + countdown pill. Rendered by js/sections/footer.js -->
+    <div id="floaters" class="floaters" hidden></div>
+
+    <noscript>
+      <div style="max-width: 42rem; margin: 4rem auto; padding: 2rem; font-family: sans-serif; line-height: 1.7">
+        <h1>অর্ণব সেনগুপ্ত ♥ ঋতুপর্ণা দত্ত — শুভ বিবাহ</h1>
+        <p>রবিবার, ৭ ফেব্রুয়ারি ২০২৭ (২৫শে মাঘ ১৪৩৩ বঙ্গাব্দ), সন্ধ্যা ৭:৩০। শুভম ব্যাঙ্কোয়েট হল, ৮৮ লেক গার্ডেনস রোড, কলকাতা ৭০০০৪৫।</p>
+        <p>Sunday, 7 February 2027, 7:30 PM · Shubham Banquet Hall, 88 Lake Gardens Road, Kolkata 700045.</p>
+        <p>বরপক্ষ: +91 90000 00002 · কন্যাপক্ষ: +91 90000 00003</p>
+        <p><em>সম্পূর্ণ নিমন্ত্রণপত্রটি দেখতে জাভাস্ক্রিপ্ট চালু করুন। / Enable JavaScript for the full invitation.</em></p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
